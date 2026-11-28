@@ -290,6 +290,8 @@ a.btn{text-decoration:none}
     <h2>하고 싶은 제품 있으세요?</h2>
     <label class="hint" for="ask">쓰고 계신 제품 이름이나 사진만 남겨 주세요.</label>
     <textarea id="ask" placeholder="예) 지금 쓰는 피자 도우"></textarea>
+    <label class="btn line" style="display:block;text-align:center;margin:8px 0">사진 · 동영상 첨부<input type="file" id="askF" accept="image/*,video/*" hidden></label>
+    <p class="hint" id="askFN"></p>
     <button class="btn" id="askBtn">남기기</button>
     <p class="hint" id="askMsg">남기시면 바로 확인하고 연락드릴게요.</p>
     <div class="box">
@@ -329,7 +331,7 @@ a.btn{text-decoration:none}
     <h2>팔로워 문의는 저희에게</h2>
     <label class="hint" for="q">교환·배송 문의 내용을 적어 주세요. 브랜드와 해결하고 결과 알려 드릴게요.</label>
     <textarea id="q" placeholder="예) 주문번호 ○○ 배송이 안 왔대요"></textarea>
-    <label class="btn line" style="display:block;text-align:center;margin:8px 0">캡처 사진 올리기<input type="file" id="qImg" accept="image/*" hidden></label>
+    <label class="btn line" style="display:block;text-align:center;margin:8px 0">캡처 사진 · 동영상 올리기<input type="file" id="qImg" accept="image/*,video/*" hidden></label>
     <p class="hint" id="qImgName"></p>
     <button class="btn" id="qBtn">보내기</button>
     <p class="hint" id="qMsg"></p>
@@ -490,12 +492,19 @@ var CARD={"3eb006d3fdf0813b8aacd6a9858b4709": {"i": "../img/3eb006d3fdf0813b8aac
   var HOOK='https://script.google.com/macros/s/AKfycbzgJToUyMm5jsxFDm3hKk-iClU3OrMcT_oT3FdwgDEMaERnNgoyeu7iq_9Z3yvV82q9vA/exec';
   function go(q){var u=HOOK+'?s='+encodeURIComponent(SELLER);for(var k in q)u+='&'+k+'='+encodeURIComponent(q[k]);var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
   function ask(it){go({k:'해볼래요',b:it[1]?'['+it[1]+']':'',p:it[0]})}
-  function leave(ta,k,msg){var v=ta.value.trim();if(!v){ta.focus();return}go({k:k,m:v});ta.value='';msg.textContent='남겼어요 :) 확인하고 바로 연락드릴게요.'}
-  document.getElementById('askBtn').onclick=function(){leave(document.getElementById('ask'),'찾아주세요',document.getElementById('askMsg'))};
+  function att(inp,nameEl){var st={d:'',t:'',n:''};inp.onchange=function(){var fl=inp.files[0];st.d='';if(!fl)return;nameEl.textContent='준비 중…';
+    if(fl.type.indexOf('image/')===0){var im=new Image();im.onload=function(){var w=im.width,h=im.height,M=1280;if(Math.max(w,h)>M){var r=M/Math.max(w,h);w=Math.round(w*r);h=Math.round(h*r)}var c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);st.d=c.toDataURL('image/jpeg',0.8).split(',')[1];st.t='image/jpeg';st.n=fl.name.replace(/\.[^.]+$/,'')+'.jpg';nameEl.textContent='📷 '+fl.name+' 첨부됨';URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(fl);return}
+    if(fl.size>25*1024*1024){inp.value='';nameEl.textContent='영상이 25MB보다 커요. 짧게 잘라서 올리시거나 카톡으로 보내 주세요.';return}
+    var rd=new FileReader();rd.onload=function(){st.d=String(rd.result).split(',')[1];st.t=fl.type||'video/mp4';st.n=fl.name;nameEl.textContent='🎬 '+fl.name+' 첨부됨'};rd.readAsDataURL(fl)};return st}
+  function post(d){var fm=document.createElement('form');fm.method='post';fm.action=HOOK;fm.target='_blank';for(var k in d){var x=document.createElement('input');x.type='hidden';x.name=k;x.value=d[k];fm.appendChild(x)}document.body.appendChild(fm);fm.submit();fm.remove()}
+  function send(taId,k,st,inp,nameEl,msgEl,done){var ta=document.getElementById(taId),v=ta.value.trim();if(!v&&!st.d){ta.focus();return}
+    if(st.d)post({k:k,s:SELLER,m:v||'(첨부만 보냄)',file:st.d,ftype:st.t,fname:st.n});else go({k:k,m:v});
+    ta.value='';st.d='';inp.value='';nameEl.textContent='';msgEl.textContent=done}
   document.getElementById('recGo').onclick=function(){go({k:'해볼래요',b:'[산체]',p:'무항생제 한우 곰탕 · 사태 수육'});this.textContent='전달됐어요 ✓'};
-  var qImg=document.getElementById('qImg'),qData='';
-  qImg.onchange=function(){var fl=qImg.files[0];if(!fl)return;document.getElementById('qImgName').textContent='사진 준비 중…';var im=new Image();im.onload=function(){var w=im.width,h=im.height,M=1280;if(Math.max(w,h)>M){var r=M/Math.max(w,h);w=Math.round(w*r);h=Math.round(h*r)}var c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);qData=c.toDataURL('image/jpeg',0.8).split(',')[1];document.getElementById('qImgName').textContent='📷 '+fl.name+' 첨부됨';URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(fl)};
-  document.getElementById('qBtn').onclick=function(){var ta=document.getElementById('q'),v=ta.value.trim();if(!v&&!qData){ta.focus();return}var fm=document.createElement('form');fm.method='post';fm.action=HOOK;fm.target='_blank';var d={k:'문의',s:SELLER,m:v||'(사진만 보냄)',img:qData};for(var k in d){var x=document.createElement('input');x.type='hidden';x.name=k;x.value=d[k];fm.appendChild(x)}document.body.appendChild(fm);fm.submit();fm.remove();ta.value='';qData='';qImg.value='';document.getElementById('qImgName').textContent='';document.getElementById('qMsg').textContent='보냈어요 :) 브랜드와 확인하고 결과 알려 드릴게요.'};
+  var aF=document.getElementById('askF'),aN=document.getElementById('askFN'),aS=att(aF,aN);
+  document.getElementById('askBtn').onclick=function(){send('ask','소싱',aS,aF,aN,document.getElementById('askMsg'),'남겼어요 :) 확인하고 바로 연락드릴게요.')};
+  var qF=document.getElementById('qImg'),qN=document.getElementById('qImgName'),qS=att(qF,qN);
+  document.getElementById('qBtn').onclick=function(){send('q','문의',qS,qF,qN,document.getElementById('qMsg'),'보냈어요 :) 브랜드와 확인하고 결과 알려 드릴게요.')};
   function num(v){if(!v)return 0;var m=String(v).replace(/,/g,'').match(/\d{3,}/);return m?+m[0]:0}
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
   function open(it){
