@@ -154,7 +154,12 @@ a.btn{text-decoration:none}
       <div class="li"><span>공구 날짜</span><span>1/28 ~ 1/31</span></div>
       <div class="li"><span>결제링크</span><span>브랜드사(쉐프윈)</span></div>
       <div class="li"><span>정산</span><span>2/14</span></div>
+      <div class="li"><span>셀러 수수료</span><span><b style="color:var(--ink);font-size:1rem">18%</b><button class="mini" id="earnT" style="margin-left:8px">예상 수익 보기 ›</button></span></div>
     </div>
+    </div>
+    <div class="box" id="earnBox" hidden>
+    <h3>💰 오복밀님 예상 수익</h3>
+<div class="er"><div class="er-h"><b>316 올인원 18cm 편수</b><span>공구가 73,900원</span></div><div class="er-g"><div><small>500개</small><b>665만 원</b></div><div><small>1,000개</small><b>1,330만 원</b></div><div><small>2,000개</small><b>2,660만 원</b></div></div><div class="er-u">1개당 13,302원</div></div><div class="er"><div class="er-h"><b>316 올인원 22cm 양수</b><span>공구가 97,900원</span></div><div class="er-g"><div><small>500개</small><b>881만 원</b></div><div><small>1,000개</small><b>1,762만 원</b></div><div><small>2,000개</small><b>3,524만 원</b></div></div><div class="er-u">1개당 17,622원</div></div><div class="er"><div class="er-h"><b>304 올인원 18cm 편수</b><span>공구가 59,900원</span></div><div class="er-g"><div><small>500개</small><b>539만 원</b></div><div><small>1,000개</small><b>1,078만 원</b></div><div><small>2,000개</small><b>2,156만 원</b></div></div><div class="er-u">1개당 10,782원</div></div><p class="hint">공구가 기준 · 세금 떼기 전 · 만 원 단위 반올림</p>
     </div>
     <div class="box">
     <h3>📅 일정</h3>
@@ -172,10 +177,7 @@ a.btn{text-decoration:none}
       <div class="li"><span>구매 이벤트<small>오복밀님이 이벤트를 정해 주시면 비용 절반을 함께 부담해요.</small></span></div>
     </div>
     </div>
-    <div class="box">
-    <h3>💰 오복밀님 수익 (예상 · 수수료 18%)</h3>
-<div class="er"><div class="er-h"><b>316 올인원 18cm 편수</b><span>공구가 73,900원</span></div><div class="er-g"><div><small>500개</small><b>665만 원</b></div><div><small>1,000개</small><b>1,330만 원</b></div><div><small>2,000개</small><b>2,660만 원</b></div></div><div class="er-u">1개당 13,302원</div></div><div class="er"><div class="er-h"><b>316 올인원 22cm 양수</b><span>공구가 97,900원</span></div><div class="er-g"><div><small>500개</small><b>881만 원</b></div><div><small>1,000개</small><b>1,762만 원</b></div><div><small>2,000개</small><b>3,524만 원</b></div></div><div class="er-u">1개당 17,622원</div></div><div class="er"><div class="er-h"><b>304 올인원 18cm 편수</b><span>공구가 59,900원</span></div><div class="er-g"><div><small>500개</small><b>539만 원</b></div><div><small>1,000개</small><b>1,078만 원</b></div><div><small>2,000개</small><b>2,156만 원</b></div></div><div class="er-u">1개당 10,782원</div></div><p class="hint">공구가 기준 · 세금 떼기 전 · 만 원 단위 반올림</p>
-    </div>
+    
     <div class="box">
     <h3>🛒 브랜드사 스토어 바로가기</h3>
     <div class="list">
@@ -500,6 +502,7 @@ var CARD={"3eb006d3fdf0813b8aacd6a9858b4709": {"i": "../img/3eb006d3fdf0813b8aac
   function send(taId,k,st,inp,nameEl,msgEl,done){var ta=document.getElementById(taId),v=ta.value.trim();if(!v&&!st.d){ta.focus();return}
     if(st.d)post({k:k,s:SELLER,m:v||'(첨부만 보냄)',file:st.d,ftype:st.t,fname:st.n});else go({k:k,m:v});
     ta.value='';st.d='';inp.value='';nameEl.textContent='';msgEl.textContent=done}
+  document.getElementById('earnT').onclick=function(){var b=document.getElementById('earnBox');b.hidden=!b.hidden;this.textContent=b.hidden?'예상 수익 보기 ›':'예상 수익 닫기 ˄'};
   document.getElementById('recGo').onclick=function(){go({k:'해볼래요',b:'[산체]',p:'무항생제 한우 곰탕 · 사태 수육'});this.textContent='전달됐어요 ✓'};
   var aF=document.getElementById('askF'),aN=document.getElementById('askFN'),aS=att(aF,aN);
   document.getElementById('askBtn').onclick=function(){send('ask','소싱',aS,aF,aN,document.getElementById('askMsg'),'남겼어요 :) 확인하고 바로 연락드릴게요.')};
